@@ -1,0 +1,32 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'kino/style.css' %}">
+
+<div class="header">
+    <div class="logo">🎬 KinoSite</div>
+</div>
+
+<div style="display:flex; gap:30px; padding:30px;">
+
+    {% if kino.rasm %}
+        <img src="{{ kino.rasm.url }}" style="width:300px; border-radius:15px;">
+    {% endif %}
+
+    <div>
+        <h1>{{ kino.nomi }}</h1>
+
+        <p>🎭 Janr: {{ kino.janr }}</p>
+        <p>📅 Yil: {{ kino.yil }}</p>
+        <p>⏱ Davomiylik: {{ kino.davomiylik }} min</p>
+
+        <p>{{ kino.tavsif }}</p>
+
+        <h2>⭐ {{ orta }}</h2>
+
+        <form method="post">
+            {% csrf_token %}
+            <input type="number" name="baho" min="1" max="5">
+            <button>Baholash</button>
+        </form>
+    </div>
+
+</div>

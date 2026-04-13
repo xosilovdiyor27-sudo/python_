@@ -1,0 +1,37 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'kino/style.css' %}">
+
+<div class="header">
+    <div class="logo">🎬 KinoSite</div>
+    <div class="menu">
+        <a href="/">Bosh sahifa</a>
+        <a href="/top/">Top kinolar</a>
+    </div>
+</div>
+
+<h1 style="text-align:center;">🔥 Eng mashhur kinolar</h1>
+
+<div class="container">
+{% for kino in kinolar %}
+    <div class="card">
+
+        {% if kino.rasm %}
+            <img src="{{ kino.rasm.url }}">
+        {% endif %}
+
+        <div class="card-body">
+            <h3>
+                <a href="{% url 'kino_detail' kino.pk %}">
+                    {{ kino.nomi }}
+                </a>
+            </h3>
+
+            <span class="badge">{{ kino.janr }}</span>
+            <p>📅 {{ kino.yil }} | ⏱ {{ kino.davomiylik }} min</p>
+
+            <p>{{ kino.tavsif|truncatewords:8 }}</p>
+        </div>
+
+    </div>
+{% endfor %}
+</div>
